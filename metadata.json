@@ -1,0 +1,5 @@
+{
+  "name": "Product Studio AI",
+  "description": "An AI-powered image editing studio using Gemini 2.5 Flash to clean up product photos, remove backgrounds, and apply creative styles via text prompts.",
+  "requestFramePermissions": []
+}

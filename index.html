@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Studio AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-slate-50 text-slate-900 antialiased flex flex-col min-h-screen">
+    
+    <!-- Header -->
+    <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="bg-indigo-600 rounded-lg p-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white">
+              <path d="M21.721 12.752a9.711 9.711 0 00-.945-5.003 12.754 12.754 0 01-4.339 2.708 18.991 18.991 0 01-.214 4.772 17.165 17.165 0 005.498-2.477zM14.634 15.55a17.324 17.324 0 00.332-4.647c-.952.227-1.945.347-2.966.347-1.021 0-2.014-.12-2.966-.347a17.515 17.515 0 00.332 4.647 17.387 17.387 0 005.268 0zM9.772 17.119a18.963 18.963 0 004.456 0A17.182 17.182 0 0112 21.724a17.165 17.165 0 01-2.228-4.605zM7.79 14.996a18.993 18.993 0 01-.214-4.772 12.754 12.754 0 01-4.339-2.708 9.711 9.711 0 00-.944 5.003 17.165 17.165 0 005.498 2.477zM21.356 14.752a9.765 9.765 0 01-7.478 6.817 18.64 18.64 0 001.988-4.718 18.627 18.627 0 005.49-2.098zM2.644 14.752c1.682.971 3.53 1.688 5.49 2.099a18.64 18.64 0 001.988 4.718 9.765 9.765 0 01-7.478-6.817zM13.878 2.43a9.755 9.755 0 016.116 3.981 11.267 11.267 0 01-3.746 2.562 1.834 1.834 0 00-2.37-2.37 11.266 11.266 0 01-2.562-3.746 9.758 9.758 0 012.562-.427zM12 3a.75.75 0 01.75.75v.006a.75.75 0 01-1.5 0V3.75A.75.75 0 0112 3zM3.902 9.75a.75.75 0 01.53-.22 11.267 11.267 0 013.746-2.562 1.834 1.834 0 002.37 2.37 11.266 11.266 0 012.562 3.746.75.75 0 01-1.06 1.06 9.764 9.764 0 00-2.457 1.096A9.73 9.73 0 004.12 6.41a9.73 9.73 0 00-1.096 2.458.75.75 0 01-.219.53.75.75 0 01-.53.22h6.63z" />
+            </svg>
+          </div>
+          <h1 class="text-xl font-bold text-slate-900 tracking-tight">Product Studio AI</h1>
+          <span class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded-full font-medium border border-indigo-200">Beta</span>
+        </div>
+        <div class="hidden sm:block">
+          <p class="text-sm text-slate-500 font-medium">Powered by Gemini 2.5 Flash</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row gap-8">
+      
+      <!-- Left Panel -->
+      <div class="w-full lg:w-1/2 flex flex-col gap-6">
+        
+        <!-- Upload Section -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-semibold text-slate-900">1. Upload Image</h2>
+            <button id="clear-btn" class="hidden text-sm text-red-600 hover:text-red-700 font-medium">Clear</button>
+          </div>
+          
+          <!-- Upload Drop Zone -->
+          <div id="upload-zone" class="relative rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-slate-50 transition-all duration-200 aspect-square md:aspect-[4/3] flex flex-col items-center justify-center gap-4 p-6 cursor-pointer">
+            <div class="w-16 h-16 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 mb-2 pointer-events-none">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+              </svg>
+            </div>
+            <div class="text-center pointer-events-none">
+              <p class="text-lg font-semibold text-slate-700">Drop your product photo here</p>
+              <p class="text-sm text-slate-500 mt-1">or click to browse files</p>
+            </div>
+            <input type="file" id="file-input" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- Image Preview (Hidden by default) -->
+          <div id="preview-container" class="hidden relative group rounded-xl overflow-hidden border border-slate-200 bg-slate-50 aspect-square md:aspect-[4/3] flex items-center justify-center">
+            <img id="preview-image" src="" alt="Preview" class="w-full h-full object-contain" />
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+              <button id="replace-btn" class="bg-white text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-lg font-medium shadow-sm">Replace Image</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section id="controls-section" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 opacity-50 pointer-events-none transition-opacity duration-300">
+          <h2 class="text-lg font-semibold text-slate-900 mb-4">2. Edit Instructions</h2>
+          
+          <div class="mb-4">
+            <label for="prompt-input" class="block text-sm font-medium text-slate-700 mb-2">What would you like to do?</label>
+            <textarea
+              id="prompt-input"
+              rows="3"
+              class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 placeholder-slate-400 resize-none outline-none transition-shadow"
+              placeholder="e.g., Remove the background, Add a sunny beach background, Make it black and white..."
+            ></textarea>
+          </div>
+
+          <div class="mb-6">
+            <p class="text-xs text-slate-500 font-medium uppercase tracking-wider mb-2">Suggestions</p>
+            <div class="flex flex-wrap gap-2" id="suggestions-container">
+              <!-- Chips injected by JS -->
+            </div>
+          </div>
+
+          <button id="generate-btn" class="w-full h-12 text-lg bg-indigo-600 text-white hover:bg-indigo-700 rounded-lg font-medium transition-all duration-200 flex items-center justify-center gap-2 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+            Generate New Image
+          </button>
+
+          <div id="error-message" class="hidden mt-4 p-3 bg-red-50 text-red-700 rounded-lg text-sm border border-red-200 flex items-start gap-2">
+             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 flex-shrink-0 mt-0.5">
+                <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003zM12 8.25a.75.75 0 01.75.75v3.75a.75.75 0 01-1.5 0V9a.75.75 0 01.75-.75zm0 8.25a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd" />
+              </svg>
+              <span id="error-text"></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="w-full lg:w-1/2">
+        <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 h-full flex flex-col">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-semibold text-slate-900">Result</h2>
+            <button id="download-btn" class="hidden text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors">
+              Download High-Res
+            </button>
+          </div>
+
+          <div class="flex-1 bg-slate-50 rounded-xl border-2 border-dashed border-slate-200 relative overflow-hidden flex items-center justify-center min-h-[400px]">
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="text-center p-8 max-w-sm">
+              <div class="w-16 h-16 bg-slate-200 rounded-full mx-auto mb-4 flex items-center justify-center text-slate-400">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+                </svg>
+              </div>
+              <h3 class="text-slate-900 font-medium mb-1">No Image Generated Yet</h3>
+              <p class="text-slate-500 text-sm">Upload an image and provide a prompt to see the magic happen.</p>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading-state" class="hidden flex flex-col items-center gap-4 animate-pulse">
+              <div class="w-16 h-16 bg-indigo-200 rounded-full flex items-center justify-center">
+                <svg class="animate-spin h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              </div>
+              <div class="text-center">
+                <p class="text-lg font-semibold text-indigo-900">Dreaming up your image...</p>
+                <p class="text-sm text-indigo-600">This usually takes about 5-10 seconds</p>
+              </div>
+            </div>
+
+            <!-- Result Image -->
+            <div id="result-image-container" class="hidden relative w-full h-full flex items-center justify-center group">
+              <img id="result-image" src="" alt="AI Result" class="max-w-full max-h-full object-contain shadow-lg rounded-lg" />
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
